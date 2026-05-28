@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Healthy Meals — Корисне харчування</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --cream:   #F5F0E8;
+      --ivory:   #FDFAF4;
+      --forest:  #2D4A2D;
+      --sage:    #7A9E7E;
+      --terra:   #C1714B;
+      --warm:    #E8C99A;
+      --dark:    #1A2A1A;
+      --muted:   #8A8070;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--ivory);
+      color: var(--dark);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(253, 250, 244, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(45,74,45,0.12);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 900;
+      color: var(--forest);
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--terra); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--dark);
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 0.06em;
+      text-transform: uppercase; opacity: 0.7;
+      transition: opacity .2s, color .2s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--terra); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+      background: var(--cream);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 80% 30%, rgba(122,158,126,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 50% at 20% 80%, rgba(193,113,75,0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-text {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 5rem 4rem 5rem 6rem;
+      position: relative; z-index: 2;
+    }
+    .hero-eyebrow {
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--sage);
+      margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 5vw, 5rem);
+      line-height: 1.08; font-weight: 900;
+      color: var(--forest);
+      margin-bottom: 1.8rem;
+    }
+    .hero-title em { font-style: italic; color: var(--terra); }
+    .hero-desc {
+      font-size: 1.05rem; line-height: 1.75;
+      color: var(--muted); max-width: 38ch;
+      margin-bottom: 2.5rem;
+    }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 0.8rem;
+      background: var(--forest); color: var(--ivory);
+      text-decoration: none; padding: 0.95rem 2.2rem;
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; border-radius: 4px;
+      transition: background .25s, transform .2s;
+      align-self: flex-start;
+    }
+    .hero-cta:hover { background: var(--terra); transform: translateY(-2px); }
+    .hero-cta svg { width: 16px; height: 16px; }
+
+    .hero-visual {
+      position: relative; overflow: hidden;
+      display: flex; align-items: flex-end;
+    }
+    .hero-visual-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--sage) 0%, var(--forest) 100%);
+    }
+    .hero-visual-overlay {
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1.5' fill='%23ffffff' opacity='0.08'/%3E%3C/svg%3E");
+    }
+    .hero-stats {
+      position: relative; z-index: 2;
+      display: flex; gap: 2px;
+      width: 100%; padding: 3rem;
+    }
+    .stat-card {
+      background: rgba(253,250,244,0.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 1.5rem;
+      flex: 1;
+      border-radius: 8px;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem; font-weight: 900;
+      color: var(--warm); line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+    .stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.7); line-height: 1.4; }
+
+    /* ── SECTION COMMONS ── */
+    section { padding: 6rem 6rem; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--sage);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700; line-height: 1.15;
+      color: var(--forest); margin-bottom: 1rem;
+    }
+    .section-title em { font-style: italic; color: var(--terra); }
+    .section-sub {
+      font-size: 1rem; line-height: 1.7;
+      color: var(--muted); max-width: 52ch;
+      margin-bottom: 3.5rem;
+    }
+
+    /* ── RECIPES ── */
+    .recipes-section { background: var(--ivory); }
+    .recipes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .recipe-card {
+      border-radius: 12px; overflow: hidden;
+      background: var(--cream);
+      border: 1px solid rgba(45,74,45,0.08);
+      transition: transform .3s, box-shadow .3s;
+      cursor: default;
+    }
+    .recipe-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px rgba(45,74,45,0.12);
+    }
+    .recipe-card.featured {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .recipe-img {
+      height: 220px;
+      position: relative; overflow: hidden;
+    }
+    .recipe-card.featured .recipe-img { height: 100%; min-height: 280px; }
+    .recipe-img-inner {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+      transition: transform .4s;
+    }
+    .recipe-card:hover .recipe-img-inner { transform: scale(1.08); }
+
+    /* individual card bg colours */
+    .bg-green  { background: linear-gradient(145deg, #c8dfc8, #9ebfa0); }
+    .bg-orange { background: linear-gradient(145deg, #f0d5b8, #e5a87a); }
+    .bg-red    { background: linear-gradient(145deg, #f5c5c5, #e88888); }
+    .bg-yellow { background: linear-gradient(145deg, #f5eaaa, #e8cc66); }
+    .bg-blue   { background: linear-gradient(145deg, #c5d8f0, #88aadd); }
+    .bg-purple { background: linear-gradient(145deg, #ddc5f0, #bb88dd); }
+
+    .recipe-body { padding: 1.6rem; }
+    .recipe-tag {
+      display: inline-block;
+      background: var(--sage); color: var(--ivory);
+      font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 0.3rem 0.8rem;
+      border-radius: 999px; margin-bottom: 0.8rem;
+    }
+    .recipe-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700;
+      color: var(--forest); line-height: 1.3;
+      margin-bottom: 0.6rem;
+    }
+    .recipe-desc {
+      font-size: 0.88rem; color: var(--muted);
+      line-height: 1.65; margin-bottom: 1.2rem;
+    }
+    .recipe-meta {
+      display: flex; gap: 1.2rem; flex-wrap: wrap;
+      font-size: 0.8rem; color: var(--forest);
+      font-weight: 500; opacity: 0.8;
+    }
+    .recipe-meta span { display: flex; align-items: center; gap: 0.35rem; }
+    .recipe-divider { margin: 1rem 0; border: none; border-top: 1px solid rgba(45,74,45,0.1); }
+    .recipe-ingredients {
+      font-size: 0.82rem; color: var(--muted);
+      line-height: 1.8;
+    }
+    .recipe-ingredients strong { color: var(--forest); font-weight: 500; display: block; margin-bottom: 0.3rem; }
+
+    /* ── TIPS / LIFEHACKS ── */
+    .tips-section { background: var(--forest); color: var(--ivory); }
+    .tips-section .section-title { color: var(--warm); }
+    .tips-section .section-sub { color: rgba(255,255,255,0.6); }
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+    .tip-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px; padding: 2rem;
+      transition: background .3s, transform .3s;
+    }
+    .tip-card:hover {
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-4px);
+    }
+    .tip-icon {
+      font-size: 2.2rem; margin-bottom: 1.2rem;
+      display: block; line-height: 1;
+    }
+    .tip-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700;
+      color: var(--warm); margin-bottom: 0.7rem;
+    }
+    .tip-desc {
+      font-size: 0.88rem; color: rgba(255,255,255,0.65);
+      line-height: 1.7;
+    }
+    .tip-number {
+      margin-top: 1.2rem; font-size: 0.72rem;
+      font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+
+    /* ── QUOTE BAND ── */
+    .quote-band {
+      background: var(--terra);
+      padding: 4rem 6rem;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+    }
+    .quote-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3vw, 2.3rem);
+      font-style: italic; font-weight: 400;
+      color: var(--ivory); line-height: 1.45;
+      max-width: 70ch;
+    }
+    .quote-text::before { content: '\201C'; }
+    .quote-text::after  { content: '\201D'; }
+
+    /* ── WEEKLY PLAN ── */
+    .plan-section { background: var(--cream); }
+    .plan-table {
+      width: 100%; border-collapse: collapse;
+      border-radius: 12px; overflow: hidden;
+      font-size: 0.9rem;
+    }
+    .plan-table th {
+      background: var(--forest); color: var(--ivory);
+      padding: 1rem 1.4rem; text-align: left;
+      font-weight: 500; letter-spacing: 0.05em;
+    }
+    .plan-table td {
+      padding: 1rem 1.4rem;
+      border-bottom: 1px solid rgba(45,74,45,0.08);
+      color: var(--dark);
+    }
+    .plan-table tr:nth-child(even) td { background: rgba(122,158,126,0.06); }
+    .plan-table tr:last-child td { border-bottom: none; }
+    .meal-label {
+      display: inline-block;
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 0.2rem 0.6rem;
+      border-radius: 4px; margin-right: 0.4rem;
+    }
+    .meal-b { background: rgba(232,200,154,0.4); color: #8a6030; }
+    .meal-l { background: rgba(122,158,126,0.25); color: var(--forest); }
+    .meal-d { background: rgba(193,113,75,0.2);  color: #8a3a18; }
+    .kcal { font-weight: 500; color: var(--sage); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark); color: rgba(255,255,255,0.5);
+      padding: 3rem 6rem;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.82rem;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 900;
+      color: var(--ivory);
+    }
+    .footer-logo span { color: var(--terra); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-text > * {
+      animation: fadeUp .7s ease both;
+    }
+    .hero-text > *:nth-child(1) { animation-delay: .1s; }
+    .hero-text > *:nth-child(2) { animation-delay: .25s; }
+    .hero-text > *:nth-child(3) { animation-delay: .4s; }
+    .hero-text > *:nth-child(4) { animation-delay: .55s; }
+    .hero-visual { animation: fadeUp .8s .3s ease both; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1100px) {
+      .tips-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) {
+      nav { padding: 1rem 2rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .hero-text { padding: 4rem 2rem; }
+      section { padding: 4rem 2rem; }
+      .recipes-grid { grid-template-columns: 1fr; }
+      .recipe-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
+      .recipe-card.featured .recipe-img { height: 200px; }
+      .tips-grid { grid-template-columns: 1fr 1fr; }
+      .quote-band { padding: 3rem 2rem; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Healthy<span>.</span>Meals</div>
+  <ul class="nav-links">
+    <li><a href="#recipes">Рецепти</a></li>
+    <li><a href="#tips">Лайфхаки</a></li>
+    <li><a href="#plan">Тижневе меню</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <p class="hero-eyebrow">🌿 Харчуйся свідомо</p>
+    <h1 class="hero-title">Їжа, що<br/>дає <em>енергію</em><br/>та здоров'я</h1>
+    <p class="hero-desc">Прості, смачні та поживні рецепти для активного способу життя. Без зайвого — тільки те, що справді корисно для твого тіла.</p>
+    <a href="#recipes" class="hero-cta">
+      Переглянути рецепти
+      <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-visual-bg"></div>
+    <div class="hero-visual-overlay"></div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-num">12</div>
+        <div class="stat-label">корисних рецептів</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">8</div>
+        <div class="stat-label">лайфхаків для здоров'я</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">7</div>
+        <div class="stat-label">днів тижневого плану</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECIPES -->
+<section class="recipes-section" id="recipes">
+  <p class="section-label">🥗 Рецепти</p>
+  <h2 class="section-title">Корисні страви на <em>кожен день</em></h2>
+  <p class="section-sub">Збалансовані рецепти з доступних продуктів. Кожна страва розрахована так, щоб наситити, зарядити енергією й не навантажити організм.</p>
+
+  <div class="recipes-grid">
+
+    <!-- FEATURED -->
+    <div class="recipe-card featured">
+      <div class="recipe-img">
+        <div class="recipe-img-inner bg-green">🥗</div>
+      </div>
+      <div class="recipe-body">
+        <span class="recipe-tag">Обід</span>
+        <h3 class="recipe-name">Боул із нутом, авокадо та шпинатом</h3>
+        <p class="recipe-desc">Повноцінний обід, насичений рослинним білком, корисними жирами та залізом. Чудово підходить після тренування або для активного робочого дня.</p>
+        <hr class="recipe-divider"/>
+        <div class="recipe-ingredients">
+          <strong>Інгредієнти (1 порція):</strong>
+          нут консервований — 150 г · авокадо — 1 шт. · шпинат свіжий — 60 г · черрі помідори — 6–8 шт. · огірок — ½ шт. · лимонний сік — 1 ст. л. · оливкова олія — 1 ст. л. · сіль, перець, кмин — за смаком
+        </div>
+        <hr class="recipe-divider"/>
+        <div class="recipe-meta">
+          <span>⏱ 10 хв</span>
+          <span>🔥 420 ккал</span>
+          <span>💪 18 г білку</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="recipe-card">
+      <div class="recipe-img">
+        <div class="recipe-img-inner bg-yellow">🌾</div>
+      </div>
+      <div class="recipe-body">
+        <span class="recipe-tag">Сніданок</span>
+        <h3 class="recipe-name">Вівсяна каша з ягодами та насінням чіа</h3>
+        <p class="recipe-desc">Класичний сніданок, збагачений омега-3 та антиоксидантами. Дає тривале відчуття ситості завдяки розчинній клітковині.</p>
+        <hr class="recipe-divider"/>
+        <div class="recipe-ingredients">
+          <strong>Інгредієнти:</strong>
+          вівсяні пластівці — 60 г · молоко або рослинне молоко — 200 мл · насіння чіа — 1 ст. л. · чорниця або малина — 80 г · мед — 1 ч. л. · кориця — щіпка
+        </div>
+        <hr class="recipe-divider"/>
+        <div class="recipe-meta">
+          <span>⏱ 10 хв</span>
+          <span>🔥 350 ккал</span>
+          <span>💪 12 г білку</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="recipe-card">
+      <div class="recipe-img">
+        <div class="recipe-img-inner bg-orange">🐟</div>
+      </div>
+      <div class="recipe-body">
+        <span class="recipe-tag">Вечеря</span>
+        <h3 class="recipe-name">Лосось запечений із броколі та лимоном</h3>
+        <p class="recipe-desc">Омега-3 з лосося у поєднанні з вітаміном C з броколі — ідеальний вечірній прийом їжі для відновлення м'язів і підтримки імунітету.</p>
+        <hr class="recipe-divider"/>
+        <div class="recipe-ingredients">
+          <strong>Інгредієнти:</strong>
+          філе лосося — 180 г · броколі — 200 г · лимон — ½ шт. · часник — 2 зубчики · оливкова олія — 1 ст. л. · розмарин, сіль, перець
+        </div>
+        <hr class="recipe-divider"/>
+        <div class="recipe-meta">
+          <span>⏱ 25 хв</span>
+          <span>🔥 390 ккал</span>
+          <span>💪 36 г білку</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 4 -->
+    <div class="recipe-card">
+      <div class="recipe-img">
+        <div class="recipe-img-inner bg-red">🫘</div>
+      </div>
+      <div class="recipe-body">
+        <span class="recipe-tag">Обід</span>
+        <h3 class="recipe-name">Суп-пюре з червоної сочевиці та куркуми</h3>
+        <p class="recipe-desc">Протизапальний суп із сочевицею, що є прекрасним джерелом заліза та рослинного білка. Куркума надає яскравого кольору та підтримує роботу печінки.</p>
+        <hr class="recipe-divider"/>
+        <div class="recipe-ingredients">
+          <strong>Інгредієнти:</strong>
+          червона сочевиця — 150 г · морква — 1 шт. · цибуля — 1 шт. · куркума — 1 ч. л. · часник — 2 зубчики · кокосове молоко — 100 мл · бульйон — 500 мл
+        </div>
+        <hr class="recipe-divider"/>
+        <div class="recipe-meta">
+          <span>⏱ 30 хв</span>
+          <span>🔥 310 ккал</span>
+          <span>💪 20 г білку</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 5 -->
+    <div class="recipe-card">
+      <div class="recipe-img">
+        <div class="recipe-img-inner bg-blue">🥚</div>
+      </div>
+      <div class="recipe-body">
+        <span class="recipe-tag">Сніданок</span>
+        <h3 class="recipe-name">Яйця пашот із цільнозерновим тостом та хумусом</h3>
+        <p class="recipe-desc">Поживний сніданок з повільними вуглеводами та повноцінним білком. Хумус додає корисні жири та клітковину.</p>
+        <hr class="recipe-divider"/>
+        <div class="recipe-ingredients">
+          <strong>Інгредієнти:</strong>
+          яйця — 2 шт. · цільнозерновий хліб — 2 скибки · хумус — 3 ст. л. · рукола — жменя · оцет яблучний — 1 ч. л.
+        </div>
+        <hr class="recipe-divider"/>
+        <div class="recipe-meta">
+          <span>⏱ 12 хв</span>
+          <span>🔥 380 ккал</span>
+          <span>💪 22 г білку</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 6 -->
+    <div class="recipe-card">
+      <div class="recipe-img">
+        <div class="recipe-img-inner bg-purple">🍓</div>
+      </div>
+      <div class="recipe-body">
+        <span class="recipe-tag">Перекус</span>
+        <h3 class="recipe-name">Смузі з бананом, шпинатом та мигдальним молоком</h3>
+        <p class="recipe-desc">Зелений смузі — швидкий спосіб отримати порцію мінералів, вітамінів та природної енергії без цукру та шкідливих добавок.</p>
+        <hr class="recipe-divider"/>
+        <div class="recipe-ingredients">
+          <strong>Інгредієнти:</strong>
+          банан — 1 шт. · шпинат — 40 г · мигдальне молоко — 200 мл · насіння льону — 1 ст. л. · імбир свіжий — невеликий шматочок · лід — за бажанням
+        </div>
+        <hr class="recipe-divider"/>
+        <div class="recipe-meta">
+          <span>⏱ 5 хв</span>
+          <span>🔥 210 ккал</span>
+          <span>💪 6 г білку</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div class="quote-band">
+  <p class="quote-text">Дай їжі бути твоїми ліками, а ліками — їжею. Те, що ти їси, або зцілює тебе, або руйнує.</p>
+</div>
+
+<!-- TIPS -->
+<section class="tips-section" id="tips">
+  <p class="section-label" style="color:var(--sage)">⚡ Лайфхаки</p>
+  <h2 class="section-title">Активний спосіб <em>життя</em></h2>
+  <p class="section-sub">Прості звички, які реально змінюють якість твого життя. Жодної магії — лише наука та послідовність.</p>
+
+  <div class="tips-grid">
+
+    <div class="tip-card">
+      <span class="tip-icon">💧</span>
+      <h3 class="tip-title">Вода перш за все</h3>
+      <p class="tip-desc">Випивай склянку теплої води одразу після пробудження. Це запускає метаболізм, покращує роботу кишківника і заряджає клітини перед сніданком.</p>
+      <p class="tip-number">Лайфхак #01</p>
+    </div>
+
+    <div class="tip-card">
+      <span class="tip-icon">🌅</span>
+      <h3 class="tip-title">Ранкова рутина 10/10/10</h3>
+      <p class="tip-desc">10 хв розтяжки + 10 хв медитації або дихальних вправ + 10 хв прогулянки на свіжому повітрі. Ця тріада знижує кортизол і покращує фокус на весь день.</p>
+      <p class="tip-number">Лайфхак #02</p>
+    </div>
+
+    <div class="tip-card">
+      <span class="tip-icon">🍽️</span>
+      <h3 class="tip-title">Правило тарілки</h3>
+      <p class="tip-desc">Заповнюй ½ тарілки овочами, ¼ — білком (яйця, бобові, м'ясо), ¼ — складними вуглеводами (крупи, батат). Просто, збалансовано, ефективно.</p>
+      <p class="tip-number">Лайфхак #03</p>
+    </div>
+
+    <div class="tip-card">
+      <span class="tip-icon">📵</span>
+      <h3 class="tip-title">Без екранів за годину до сну</h3>
+      <p class="tip-desc">Синє світло екранів пригнічує вироблення мелатоніну. Заміни телефон на книгу або спокійну прогулянку — і якість сну зросте вже за кілька днів.</p>
+      <p class="tip-number">Лайфхак #04</p>
+    </div>
+
+    <div class="tip-card">
+      <span class="tip-icon">🏃</span>
+      <h3 class="tip-title">7000 кроків щодня</h3>
+      <p class="tip-desc">Нові дослідження показують: 7000 кроків на день достатньо для зниження ризику серцево-судинних хвороб на 50–70%. Паркуйся далі, виходь на зупинку раніше.</p>
+      <p class="tip-number">Лайфхак #05</p>
+    </div>
+
+    <div class="tip-card">
+      <span class="tip-icon">🧠</span>
+      <h3 class="tip-title">Їж повільно, жуй ретельно</h3>
+      <p class="tip-desc">Мозку потрібно 20 хвилин, щоб отримати сигнал про ситість. Повільне жування покращує травлення і допомагає з'їдати на 20% менше без відчуття голоду.</p>
+      <p class="tip-number">Лайфхак #06</p>
+    </div>
+
+    <div class="tip-card">
+      <span class="tip-icon">🥦</span>
+      <h3 class="tip-title">Готуй їжу заздалегідь (Meal Prep)</h3>
+      <p class="tip-desc">Витрать 1,5–2 год у неділю на приготування базових продуктів: відварені крупи, запечені овочі, варені яйця. Вся тиждень — без спокуси замовити фастфуд.</p>
+      <p class="tip-number">Лайфхак #07</p>
+    </div>
+
+    <div class="tip-card">
+      <span class="tip-icon">😴</span>
+      <h3 class="tip-title">Сон — суперсила</h3>
+      <p class="tip-desc">7–9 годин якісного сну відновлюють гормональний баланс, знижують апетит до шкідливого і дають кращий результат від тренувань, ніж будь-яка добавка.</p>
+      <p class="tip-number">Лайфхак #08</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- WEEKLY PLAN -->
+<section class="plan-section" id="plan">
+  <p class="section-label">📅 Тижневий план</p>
+  <h2 class="section-title">Збалансоване <em>меню</em> на тиждень</h2>
+  <p class="section-sub">Орієнтовний розклад харчування для підтримки енергії та здоров'я. Адаптуй під свій графік та смакові вподобання.</p>
+
+  <table class="plan-table">
+    <thead>
+      <tr>
+        <th>День</th>
+        <th>Сніданок</th>
+        <th>Обід</th>
+        <th>Вечеря</th>
+        <th>Ккал</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Понеділок</strong></td>
+        <td><span class="meal-label meal-b">С</span>Вівсянка з ягодами та чіа</td>
+        <td><span class="meal-label meal-l">О</span>Боул із нутом та авокадо</td>
+        <td><span class="meal-label meal-d">В</span>Лосось із броколі</td>
+        <td class="kcal">~1600</td>
+      </tr>
+      <tr>
+        <td><strong>Вівторок</strong></td>
+        <td><span class="meal-label meal-b">С</span>Яйця пашот із тостом і хумусом</td>
+        <td><span class="meal-label meal-l">О</span>Суп із сочевиці та куркуми</td>
+        <td><span class="meal-label meal-d">В</span>Куряча грудка з кінвою та овочами</td>
+        <td class="kcal">~1550</td>
+      </tr>
+      <tr>
+        <td><strong>Середа</strong></td>
+        <td><span class="meal-label meal-b">С</span>Грецький йогурт із горіхами та медом</td>
+        <td><span class="meal-label meal-l">О</span>Цільнозернова паста з томатами та базиліком</td>
+        <td><span class="meal-label meal-d">В</span>Запечена форель із спаржею</td>
+        <td class="kcal">~1620</td>
+      </tr>
+      <tr>
+        <td><strong>Четвер</strong></td>
+        <td><span class="meal-label meal-b">С</span>Зелений смузі з бананом та шпинатом</td>
+        <td><span class="meal-label meal-l">О</span>Салат з тунцем, нутом та руколою</td>
+        <td><span class="meal-label meal-d">В</span>Тофу з броколі та соусом теріякі</td>
+        <td class="kcal">~1480</td>
+      </tr>
+      <tr>
+        <td><strong>П'ятниця</strong></td>
+        <td><span class="meal-label meal-b">С</span>Омлет із томатами та шпинатом</td>
+        <td><span class="meal-label meal-l">О</span>Гречка з тушкованими грибами та цибулею</td>
+        <td><span class="meal-label meal-d">В</span>Боул із лососем та авокадо</td>
+        <td class="kcal">~1580</td>
+      </tr>
+      <tr>
+        <td><strong>Субота</strong></td>
+        <td><span class="meal-label meal-b">С</span>Банановий панкейк із ягодами</td>
+        <td><span class="meal-label meal-l">О</span>Курячий бульйон із нутом та овочами</td>
+        <td><span class="meal-label meal-d">В</span>Стейк із бататом та зеленим салатом</td>
+        <td class="kcal">~1700</td>
+      </tr>
+      <tr>
+        <td><strong>Неділя</strong></td>
+        <td><span class="meal-label meal-b">С</span>Чіа-пудинг із манго та кокосовим молоком</td>
+        <td><span class="meal-label meal-l">О</span>Боул із булгуром, запеченими овочами та хумусом</td>
+        <td><span class="meal-label meal-d">В</span>Крем-суп із гарбуза та імбиру</td>
+        <td class="kcal">~1520</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Healthy<span>.</span>Meals</div>
+  <p>Навчальний проєкт · Університет · 2025</p>
+  <p>Харчуйся усвідомлено 🌿</p>
+</footer>
+
+</body>
+</html>
