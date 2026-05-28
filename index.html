@@ -112,36 +112,72 @@
 
     .hero-visual {
       position: relative; overflow: hidden;
-      display: flex; align-items: flex-end;
+      display: flex; align-items: center; justify-content: center;
+      padding: 5rem 3rem 3rem 2rem;
+      background: var(--cream);
     }
-    .hero-visual-bg {
-      position: absolute; inset: 0;
-      background: linear-gradient(135deg, var(--sage) 0%, var(--forest) 100%);
+    .mosaic {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: auto auto auto;
+      gap: 1rem;
+      width: 100%; max-width: 460px;
     }
-    .hero-visual-overlay {
-      position: absolute; inset: 0;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1.5' fill='%23ffffff' opacity='0.08'/%3E%3C/svg%3E");
+    .mosaic-card {
+      border-radius: 16px;
+      padding: 1.4rem 1.2rem;
+      display: flex; flex-direction: column;
+      gap: 0.5rem;
+      transition: transform .3s;
+      animation: fadeUp .6s ease both;
     }
-    .hero-stats {
-      position: relative; z-index: 2;
-      display: flex; gap: 2px;
-      width: 100%; padding: 3rem;
-    }
-    .stat-card {
-      background: rgba(253,250,244,0.12);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.15);
-      padding: 1.5rem;
-      flex: 1;
-      border-radius: 8px;
-    }
-    .stat-num {
+    .mosaic-card:hover { transform: translateY(-5px) rotate(0.5deg); }
+    .mosaic-card .mc-emoji { font-size: 2.4rem; line-height: 1; }
+    .mosaic-card .mc-name {
       font-family: 'Playfair Display', serif;
-      font-size: 2.4rem; font-weight: 900;
-      color: var(--warm); line-height: 1;
-      margin-bottom: 0.4rem;
+      font-size: 0.95rem; font-weight: 700;
+      color: var(--forest); line-height: 1.3;
     }
-    .stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.7); line-height: 1.4; }
+    .mosaic-card .mc-meta {
+      font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.06em; opacity: 0.65;
+    }
+    /* card colours */
+    .mc-green  { background: #ddeedd; }
+    .mc-orange { background: #fae5d0; }
+    .mc-yellow { background: #fdf2cc; }
+    .mc-red    { background: #fde0d8; }
+    .mc-blue   { background: #d8eaf8; }
+    .mc-purple { background: #ecdff8; }
+    /* big card spans 2 cols */
+    .mc-big { grid-column: span 2; flex-direction: row; align-items: center; gap: 1rem; }
+    .mc-big .mc-emoji { font-size: 3.2rem; }
+    /* stat row */
+    .mosaic-stats {
+      grid-column: span 3;
+      display: flex; gap: 0.8rem;
+    }
+    .mosaic-stat {
+      flex: 1; background: var(--forest);
+      border-radius: 12px; padding: 1rem;
+      text-align: center;
+    }
+    .mosaic-stat .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; font-weight: 900;
+      color: var(--warm); line-height: 1;
+    }
+    .mosaic-stat .stat-label {
+      font-size: 0.68rem; color: rgba(255,255,255,0.6);
+      margin-top: 0.25rem; line-height: 1.3;
+    }
+    /* stagger animations */
+    .mosaic-card:nth-child(1) { animation-delay: .15s; }
+    .mosaic-card:nth-child(2) { animation-delay: .25s; }
+    .mosaic-card:nth-child(3) { animation-delay: .35s; }
+    .mosaic-card:nth-child(4) { animation-delay: .45s; }
+    .mosaic-card:nth-child(5) { animation-delay: .55s; }
+    .mosaic-stats             { animation: fadeUp .6s .65s ease both; }
 
     /* ── SECTION COMMONS ── */
     section { padding: 6rem 6rem; }
@@ -398,21 +434,57 @@
     </a>
   </div>
   <div class="hero-visual">
-    <div class="hero-visual-bg"></div>
-    <div class="hero-visual-overlay"></div>
-    <div class="hero-stats">
-      <div class="stat-card">
-        <div class="stat-num">12</div>
-        <div class="stat-label">корисних рецептів</div>
+    <div class="mosaic">
+
+      <div class="mosaic-card mc-big mc-green">
+        <span class="mc-emoji">🥗</span>
+        <div>
+          <div class="mc-name">Боул із нутом та авокадо</div>
+          <div class="mc-meta" style="color:var(--forest)">⏱ 10 хв · 420 ккал</div>
+        </div>
       </div>
-      <div class="stat-card">
-        <div class="stat-num">8</div>
-        <div class="stat-label">лайфхаків для здоров'я</div>
+
+      <div class="mosaic-card mc-yellow">
+        <span class="mc-emoji">🌾</span>
+        <div class="mc-name">Вівсянка з ягодами</div>
+        <div class="mc-meta" style="color:#8a6030">Сніданок</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-num">7</div>
-        <div class="stat-label">днів тижневого плану</div>
+
+      <div class="mosaic-card mc-orange">
+        <span class="mc-emoji">🐟</span>
+        <div class="mc-name">Лосось із броколі</div>
+        <div class="mc-meta" style="color:#a04020">Вечеря</div>
       </div>
+
+      <div class="mosaic-card mc-red">
+        <span class="mc-emoji">🫘</span>
+        <div class="mc-name">Суп із сочевиці</div>
+        <div class="mc-meta" style="color:#903030">Обід</div>
+      </div>
+
+      <div class="mosaic-card mc-big mc-purple">
+        <span class="mc-emoji">🍓</span>
+        <div>
+          <div class="mc-name">Зелений смузі з бананом</div>
+          <div class="mc-meta" style="color:#6a40a0">⏱ 5 хв · 210 ккал</div>
+        </div>
+      </div>
+
+      <div class="mosaic-stats">
+        <div class="mosaic-stat">
+          <div class="stat-num">12</div>
+          <div class="stat-label">рецептів</div>
+        </div>
+        <div class="mosaic-stat">
+          <div class="stat-num">8</div>
+          <div class="stat-label">лайфхаків</div>
+        </div>
+        <div class="mosaic-stat">
+          <div class="stat-num">7</div>
+          <div class="stat-label">днів плану</div>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
